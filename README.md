@@ -1,11 +1,26 @@
 # ExamReadyTimer
 
-1. ExamReadyTimer is a study organiser built with Python and Tkinter.
-2. It helps students plan study sessions around exam dates.
-3. It includes a Pomodoro focus timer.
-4. Students can track syllabus and chapter progress.
-5. Study sessions can be recorded in a focus ledger.
-6. A dashboard brings important study information together.
-7. The project is designed for students using a desktop computer.
-8. It uses Python, Tkinter and file based data handling.
-9. Run instructions and feature details are available in this repository.
+ExamReadyTimer is a small study timer and study-record program made with basic Python and Pandas.
+
+The program can:
+
+1. Start a countdown for a study session.
+2. Save the subject and number of minutes studied.
+3. Display saved study records.
+4. Calculate the total number of study minutes.
+
+Study records are stored in a CSV file using Pandas.
+
+Run the program with:
+
+```
+python main.py
+```
+
+Install Pandas with:
+
+```
+pip install pandas
+```
+
+This simplified version uses functions, loops, conditions, input and output, DataFrames and CSV import/export.
