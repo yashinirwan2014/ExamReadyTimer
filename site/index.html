@@ -1,233 +1,30 @@
-<!doctype html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="ExamReadyTimer is a free study productivity desktop app for exam countdowns, syllabus progress, study capacity forecasts, Pomodoro sessions and weekly timetables.">
-  <title>ExamReadyTimer v1.1.1 — Study with a plan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --navy: #111111;
-      --ink: #FFFFFF;
-      --muted: #FFFFFF;
-      --paper: #050505;
-      --white: #101010;
-      --line: #303030;
-      --blue: #FFFFFF;
-      --pale: #202020;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: linear-gradient(145deg, #030303 0%, #0b0b0b 48%, #171717 100%);
-      color: var(--ink);
-      font-family: "Momo Trust Display", ui-sans-serif, system-ui, sans-serif;
-      font-weight: 700;
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
-    header { padding: 22px 0; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
-    .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #172544; color: #FFFFFF; font-size: 19px; }
-    .links { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: 14px; }
-    .links a { text-decoration: none; }
-    .links a:hover { color: var(--ink); }
-    .hero { padding: 64px 0 76px; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
-    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { margin: 14px 0 18px; color: var(--ink); font-size: clamp(42px, 6vw, 68px); line-height: 1.04; letter-spacing: -.055em; }
-    .lead { max-width: 600px; color: var(--muted); font-size: 18px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 19px; border: 1px solid var(--navy); border-radius: 12px; background: var(--navy); color: #FFFFFF; font-weight: 700; text-decoration: none; }
-    .btn.secondary { background: #18243D; color: var(--ink); border-color: var(--line); }
-    .btn:hover { transform: translateY(-1px); }
-    .preview { padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: #111b30; box-shadow: 0 22px 60px rgba(0,0,0,.32); }
-    .preview-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; color: var(--muted); font-size: 12px; }
-    .dots { display: flex; gap: 5px; }
-    .dots i { width: 7px; height: 7px; border-radius: 50%; background: #34415D; }
-    .preview h3 { margin: 0 0 5px; color: var(--ink); font-size: 21px; }
-    .preview p { margin: 0; color: var(--muted); font-size: 13px; }
-    .count { margin: 24px 0; padding: 20px; border-radius: 17px; background: var(--pale); }
-    .count strong { display: block; color: var(--ink); font-size: 43px; line-height: 1.1; letter-spacing: -.04em; }
-    .count span { color: var(--muted); font-size: 12px; }
-    .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mini { padding: 13px; border: 1px solid var(--line); border-radius: 13px; }
-    .mini b { display: block; color: var(--ink); font-size: 13px; }
-    .mini small { color: var(--muted); }
-    section { padding: 68px 0; }
-    .section-head { max-width: 650px; margin-bottom: 28px; }
-    h2 { margin: 0 0 10px; color: var(--ink); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.04em; }
-    .section-head p { margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .card { padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: #111b30; }
-    .icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 13px; background: var(--pale); font-size: 20px; }
-    .card h3 { margin: 0 0 7px; color: var(--ink); font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
-    .panel { padding: 26px; border-radius: 20px; background: var(--navy); color: #FFFFFF; }
-    .panel h2 { color: #E8EEFF; }
-    .panel p { color: #FFFFFF; }
-    .checks { display: grid; gap: 11px; margin: 18px 0 0; padding: 0; list-style: none; }
-    .checks li::before { content: "✓"; margin-right: 10px; color: #FFFFFF; font-weight: 800; }
-    .note { color: var(--muted); font-size: 13px; }
-    .download { padding: 34px; border: 1px solid var(--line); border-radius: 22px; background: #111b30; text-align: center; }
-    .download p { color: var(--muted); }
-    footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    footer a { color: var(--ink); text-decoration: none; }
-    @media (max-width: 780px) {
-      .hero { padding: 38px 0 55px; }
-      .hero-grid, .split { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: repeat(2, 1fr); }
-      .preview { max-width: 520px; }
-    }
-    @media (max-width: 520px) {
-      .wrap { width: min(100% - 28px, 1100px); }
-      .nav { align-items: flex-start; flex-direction: column; }
-      .links { gap: 15px; }
-      .cards { grid-template-columns: 1fr; }
-      section { padding: 50px 0; }
-      .download { padding: 25px 18px; }
-    }
-  </style>
+<title>ExamReadyTimer</title>
 </head>
 <body>
-  <header class="wrap">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="mark">E</span><span>ExamReadyTimer</span></a>
-      <div class="links">
-        <a href="#features">Features</a>
-        <a href="#privacy">Your data</a>
-        <a href="#download">Downloads</a>
-        <a href="#security">Security</a>
-        <a href="https://github.com/yashinirwan2014/ExamReadyTimer">GitHub</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Study • Focus • Prepare · Latest release v1.1.1</div>
-          <h1>Make every study session count.</h1>
-          <p class="lead">A study companion with persistent sessions, Back to Home navigation, exam countdowns, automatic Pomodoro cycles, weekly plans and syllabus progress.</p>
-          <div class="actions">
-            <a class="btn" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/tag/v1.1.1">Explore v1.1.1 downloads ↗</a>
-            <a class="btn secondary" href="https://github.com/yashinirwan2014/ExamReadyTimer">View the project</a>
-          </div>
-          <p class="note">Free to use. No subscriptions or locked study features.</p>
-        </div>
-        <div class="preview" aria-label="Illustrative dashboard preview">
-          <div class="preview-top"><span>EXAMREADY • STUDY DASHBOARD</span><span class="dots"><i></i><i></i><i></i></span></div>
-          <h3>Your next goal is closer.</h3>
-          <p>Keep your plans visible and your next step clear.</p>
-          <div class="count"><strong>12 days</strong><span>Illustrative exam countdown</span></div>
-          <div class="mini-row">
-            <div class="mini"><b>Pomodoro</b><small>Focus in intervals</small></div>
-            <div class="mini"><b>Progress</b><small>Track each chapter</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Everything in one place</div>
-          <h2>Tools for the whole study routine.</h2>
-          <p>From planning your week to checking whether your remaining syllabus fits the time before an exam, ExamReadyTimer keeps the essentials connected.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><div class="icon">🧠</div><h3>Exam Readiness Gap Engine</h3><p>Match upcoming exams to pending chapters, estimate the hours required and compare them with your available study capacity.</p></article>
-          <article class="card"><div class="icon">⏱️</div><h3>Study-Time Ledger</h3><p>Record completed focus sessions by subject and chapter, with a persistent local history.</p></article>
-          <article class="card"><div class="icon">🧠</div><h3>Adaptive Daily Planner</h3><p>Prioritise pending chapters using exam urgency, available study time and recent subject activity.</p></article>
-          <article class="card"><div class="icon">🔁</div><h3>Spaced Revision Scheduler</h3><p>Queue 1, 3, 7, 14 and 30-day reviews, then advance the next interval when you complete a review.</p></article>
-          <article class="card"><div class="icon">🧯</div><h3>Recovery Planner</h3><p>Spot earlier timetable blocks that are still uncompleted and decide what to reschedule.</p></article>
-          <article class="card"><div class="icon">⌛</div><h3>Exam Countdown & Reminders</h3><p>Add exam dates, see how many days remain and receive a saved reminder when your chosen reminder window begins while the planner is open.</p></article>
-          <article class="card"><div class="icon">🍅</div><h3>Pomodoro Timer</h3><p>Automatic 25-minute focus and 5-minute break cycles, with a microwave-style two-tone chime at each transition.</p></article>
-          <article class="card"><div class="icon">🗓️</div><h3>Study Timetable</h3><p>Build a weekly plan and edit or remove study tasks as your schedule changes.</p></article>
-          <article class="card"><div class="icon">📚</div><h3>Syllabus Tracker</h3><p>Organise subjects and chapters, then mark topics pending or completed.</p></article>
-          <article class="card"><div class="icon">📈</div><h3>Progress Analytics</h3><p>See overall and subject-wise completion at a glance.</p></article>
-          <article class="card"><div class="icon">🎯</div><h3>Focus Mode</h3><p>Start a dedicated focus session with a clear countdown and simple controls.</p></article>
-          <article class="card"><div class="icon">💾</div><h3>Backup & Restore</h3><p>Create a ZIP backup of your exam dates, timetable, syllabus progress, study history and revision schedule.</p></article>
-          <article class="card"><div class="icon">🌍</div><h3>Curriculum Search</h3><p>Find subjects across the included curriculum labels using the tracker filters.</p></article>
-          <article class="card"><div class="icon">🧭</div><h3>Student-first design</h3><p>Simple windows and practical tools, designed to keep your study workflow organised.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy">
-      <div class="wrap split">
-        <div class="section-head">
-          <div class="eyebrow">Your work stays yours</div>
-          <h2>Your study data is stored locally.</h2>
-          <p>ExamReadyTimer stores your editable study files in your operating system's user data folder. Your progress is not tied to a hosted account.</p>
-          <p class="note">Back up your files before moving to another computer or reinstalling the app.</p>
-        </div>
-        <div class="panel">
-          <h2>Built for steady progress.</h2>
-          <p>Keep the tools you need without turning your study routine into another subscription.</p>
-          <ul class="checks">
-            <li>Free study features</li>
-            <li>No monthly subscription</li>
-            <li>Portable student data</li>
-            <li>Backup and restore controls</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="download">
-      <div class="wrap">
-        <div class="download">
-          <div class="eyebrow">Get ExamReadyTimer</div>
-          <h2>Ready for your next study session?</h2>
-          <p>ExamReadyTimer v1.1.1 is available for Windows and Linux. An experimental macOS community build is available below; it is ad-hoc signed only and is not Apple-notarized, so Gatekeeper may block it.</p>
-          <div class="actions" style="justify-content:center">
-            <a class="btn" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/ExamReadyTimer-Windows.zip">Windows download</a>
-            <a class="btn secondary" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/ExamReadyTimer-macOS.zip">macOS experimental download</a>
-            <a class="btn" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/ExamReadyTimer-Linux.zip">Linux download</a>
-          </div>
-          <p class="note">Version details and release notes: <a href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/tag/v1.1.1">ExamReadyTimer v1.1.1</a>. <a href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/SHA256SUMS.txt">Download SHA-256 checksums</a> and verify your ZIP before extracting. macOS warning: experimental, unnotarized build; Gatekeeper may block it.</p>
-          <div class="actions" style="justify-content:center">
-            <a class="btn secondary" href="https://github.com/yashinirwan2014/ExamReadyTimer/blob/main/LICENSE">Read the licence</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="security">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Download safely</div>
-          <h2>Verify the file before opening it.</h2>
-          <p>Every v1.1.1 release includes SHA-256 checksums for the Windows, Linux and macOS ZIP files. Compare your downloaded file's hash with the matching entry in the release's SHA256SUMS.txt file.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><div class="icon">🔐</div><h3>Check the download</h3><p>On Windows, open PowerShell in the download folder and run <code>Get-FileHash .\\ExamReadyTimer-Windows.zip -Algorithm SHA256</code>. Compare the result with the Windows entry in SHA256SUMS.txt.</p></article>
-          <article class="card"><div class="icon">🛡️</div><h3>Understand Windows warnings</h3><p>The Windows build is currently unsigned, so browser or SmartScreen reputation warnings may appear. Do not disable Microsoft Defender or bypass a warning if you are unsure.</p></article>
-          <article class="card"><div class="icon">📝</div><h3>Report a false positive</h3><p>If Microsoft Defender incorrectly flags the official download, submit the file to <a href="https://www.microsoft.com/en-us/wdsi/filesubmission">Microsoft's file submission portal</a> for review.</p></article>
-        </div>
-        <p class="note">A matching checksum verifies file integrity only. It is not a malware scan, digital signature, Microsoft certification or guarantee that a file is harmless. The macOS package remains experimental and is not Apple-notarized.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot">
-      <span>© 2026 yashinirwan2014 · ExamReadyTimer</span>
-      <span><a href="https://github.com/yashinirwan2014/ExamReadyTimer">GitHub</a> · <a href="https://github.com/yashinirwan2014/ExamReadyTimer/blob/main/LICENSE">Usage & licence</a></span>
-      <span>One chapter at a time. One step closer.</span>
-    </div>
-  </footer>
+<center>
+<h1>ExamReadyTimer</h1>
+<p><b>A simple study timer for students</b></p>
+</center>
+<hr>
+<h2>About the project</h2>
+<p>ExamReadyTimer is a basic Python program that helps students time a study session and keep a record of study minutes.</p>
+<h2>Main features</h2>
+<ul>
+<li>Start a study countdown.</li>
+<li>Save the subject and study time.</li>
+<li>View saved study records.</li>
+<li>Calculate total study minutes.</li>
+</ul>
+<h2>How to use</h2>
+<ol>
+<li>Download the project files.</li>
+<li>Install Pandas.</li>
+<li>Run main.py using Python.</li>
+</ol>
+<p><a href="https://github.com/yashinirwan2014/ExamReadyTimer">View the source code</a></p>
+<hr>
+<p><i>This page uses basic HTML and contains no JavaScript.</i></p>
 </body>
 </html>
