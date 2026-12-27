@@ -1,234 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="ExamReadyTimer is a free study productivity desktop app for exam countdowns, syllabus progress, study capacity forecasts, Pomodoro sessions and weekly timetables.">
-  <title>ExamReadyTimer v1.1.1 — Study with a plan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --navy: #111111;
-      --ink: #FFFFFF;
-      --muted: #FFFFFF;
-      --paper: #050505;
-      --white: #101010;
-      --line: #303030;
-      --blue: #FFFFFF;
-      --pale: #202020;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: linear-gradient(145deg, #030303 0%, #0b0b0b 48%, #171717 100%);
-      color: var(--ink);
-      font-family: "Momo Trust Display", ui-sans-serif, system-ui, sans-serif;
-      font-weight: 700;
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
-    header { padding: 22px 0; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
-    .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #172544; color: #FFFFFF; font-size: 19px; }
-    .links { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: 14px; }
-    .links a { text-decoration: none; }
-    .links a:hover { color: var(--ink); }
-    .hero { padding: 64px 0 76px; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
-    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { margin: 14px 0 18px; color: var(--ink); font-size: clamp(42px, 6vw, 68px); line-height: 1.04; letter-spacing: -.055em; }
-    .lead { max-width: 600px; color: var(--muted); font-size: 18px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 19px; border: 1px solid var(--navy); border-radius: 12px; background: var(--navy); color: #FFFFFF; font-weight: 700; text-decoration: none; }
-    .btn.secondary { background: #18243D; color: var(--ink); border-color: var(--line); }
-    .btn:hover { transform: translateY(-1px); }
-    .preview { padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: #111b30; box-shadow: 0 22px 60px rgba(0,0,0,.32); }
-    .preview-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; color: var(--muted); font-size: 12px; }
-    .dots { display: flex; gap: 5px; }
-    .dots i { width: 7px; height: 7px; border-radius: 50%; background: #34415D; }
-    .preview h3 { margin: 0 0 5px; color: var(--ink); font-size: 21px; }
-    .preview p { margin: 0; color: var(--muted); font-size: 13px; }
-    .count { margin: 24px 0; padding: 20px; border-radius: 17px; background: var(--pale); }
-    .count strong { display: block; color: var(--ink); font-size: 43px; line-height: 1.1; letter-spacing: -.04em; }
-    .count span { color: var(--muted); font-size: 12px; }
-    .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mini { padding: 13px; border: 1px solid var(--line); border-radius: 13px; }
-    .mini b { display: block; color: var(--ink); font-size: 13px; }
-    .mini small { color: var(--muted); }
-    section { padding: 68px 0; }
-    .section-head { max-width: 650px; margin-bottom: 28px; }
-    h2 { margin: 0 0 10px; color: var(--ink); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.04em; }
-    .section-head p { margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .card { padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: #111b30; }
-    .icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 13px; background: var(--pale); font-size: 20px; }
-    .card h3 { margin: 0 0 7px; color: var(--ink); font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
-    .panel { padding: 26px; border-radius: 20px; background: var(--navy); color: #FFFFFF; }
-    .panel h2 { color: #E8EEFF; }
-    .panel p { color: #FFFFFF; }
-    .checks { display: grid; gap: 11px; margin: 18px 0 0; padding: 0; list-style: none; }
-    .checks li::before { content: "✓"; margin-right: 10px; color: #FFFFFF; font-weight: 800; }
-    .note { color: var(--muted); font-size: 13px; }
-    .download { padding: 34px; border: 1px solid var(--line); border-radius: 22px; background: #111b30; text-align: center; }
-    .download p { color: var(--muted); }
-    footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    footer a { color: var(--ink); text-decoration: none; }
-    @media (max-width: 780px) {
-      .hero { padding: 38px 0 55px; }
-      .hero-grid, .split { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: repeat(2, 1fr); }
-      .preview { max-width: 520px; }
-    }
-    @media (max-width: 520px) {
-      .wrap { width: min(100% - 28px, 1100px); }
-      .nav { align-items: flex-start; flex-direction: column; }
-      .links { gap: 15px; }
-      .cards { grid-template-columns: 1fr; }
-      section { padding: 50px 0; }
-      .download { padding: 25px 18px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Plan study sessions, focus with a Pomodoro timer, track chapters and keep exam dates in view.">
+<title>ExamReadyTimer — Study with a plan</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--panel:#101010;--panel2:#171717;--line:#303030;--white:#fff;--muted:#b9b9b9;--accent:#d7e4ff;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#050505ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;letter-spacing:-.04em;text-decoration:none;font-size:20px}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{font-size:13px;color:var(--muted);text-decoration:none}.navlinks a:hover{color:#fff}
+.hero{padding:70px 0 48px}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;font-weight:800}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.06em;margin:14px 0 18px}.lead{color:#c6c6c6;max-width:610px;font-size:18px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn,button{border:1px solid #3b3b3b;border-radius:11px;padding:11px 16px;background:#202020;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.btn.primary,button.primary{background:#f2f2f2;color:#080808;border-color:#f2f2f2}.btn:hover,button:hover{filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed}
+.hero-card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#171717,#0b0b0b);padding:24px}.hero-card .mini-time{font-size:58px;font-weight:850;letter-spacing:-.06em}.mini-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+section{padding:34px 0 52px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:20px}h2{font-size:28px;letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);font-size:14px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}.card h3{font-size:19px;margin:0 0 4px}.card p{color:var(--muted);font-size:13px;margin:0 0 18px}
+.timer{font-size:clamp(54px,9vw,82px);font-weight:850;letter-spacing:-.07em;text-align:center;line-height:1.15;margin:18px 0 12px;font-variant-numeric:tabular-nums}.timer-status{text-align:center;color:var(--muted);font-size:13px}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:#c8c8c8}input,select,textarea{width:100%;background:#080808;color:#fff;border:1px solid #393939;border-radius:9px;padding:10px 11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #8ca9d8;outline-offset:1px}
+.progress-track{height:9px;background:#292929;border-radius:99px;overflow:hidden;margin:14px 0}.progress-fill{height:100%;width:0;background:#d8e4ff;transition:width .2s}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{padding:12px;background:#171717;border:1px solid #2b2b2b;border-radius:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:15px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #303030;background:#151515;border-radius:12px}.item-main{min-width:0}.item-title{font-weight:700;overflow-wrap:anywhere}.item-meta{font-size:12px;color:var(--muted)}.item-actions{display:flex;gap:6px;flex-shrink:0}.small{padding:6px 9px;font-size:12px}.empty{color:#999;font-size:13px;padding:12px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 38px;color:#999;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero-grid,.grid{grid-template-columns:1fr}.hero{padding-top:46px}.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{gap:13px}.section-head{align-items:flex-start;flex-direction:column}.hero-card{max-width:100%}}
+@media(max-width:460px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.stat-row{grid-template-columns:1fr 1fr 1fr}.card{padding:17px}.wrap{width:min(100% - 24px,1120px)}}
+</style>
 </head>
 <body>
-  <header class="wrap">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="mark">E</span><span>ExamReadyTimer</span></a>
-      <div class="links">
-        <a href="#features">Features</a>
-        <a href="#privacy">Your data</a>
-        <a href="#download">Downloads</a>
-        <a href="#security">Security</a>
-        <a href="https://github.com/yashinirwan2014/ExamReadyTimer">GitHub</a>
-      </div>
-    </nav>
-  </header>
+<header><div class="wrap nav"><a class="brand" href="#">ExamReadyTimer</a><nav class="navlinks"><a href="#timer">Pomodoro</a><a href="#planner">Exam countdown</a><a href="#syllabus">Chapter tracker</a><a href="#sessions">Study log</a><a href="#desktop">Desktop app</a></nav></div></header>
+<main>
+<div class="wrap hero"><div class="hero-grid"><div><div class="eyebrow">STUDY · FOCUS · PREPARE</div><h1>Make time<br>count.</h1><p class="lead">A simple place to plan your study time, focus in short sessions, track chapter progress and keep upcoming exams in view.</p><div class="hero-actions"><a class="btn primary" href="#timer">Start a focus session</a><a class="btn" href="#syllabus">Track your syllabus</a></div></div><div class="hero-card"><div class="mini-label">Your next focus session</div><div class="mini-time" id="heroClock">25:00</div><div class="progress-track"><div class="progress-fill" id="heroProgress"></div></div><div class="item-meta">Set a duration, choose a task and begin when you're ready.</div></div></div></div>
 
-  <main id="top">
-    <section class="hero wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Study • Focus • Prepare · Latest release v1.1.1</div>
-          <h1>Make every study session count.</h1>
-          <p class="lead">A study companion with persistent sessions, Back to Home navigation, exam countdowns, automatic Pomodoro cycles, weekly plans and syllabus progress.</p>
-          <div class="actions">
-            <a class="btn" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/tag/v1.1.1">Explore v1.1.1 downloads ↗</a>
-            <a class="btn secondary" href="https://github.com/yashinirwan2014/ExamReadyTimer">View the project</a>
-          </div>
-          <p class="note">Free to use. No subscriptions or locked study features.</p>
-        </div>
-        <div class="preview" aria-label="Illustrative dashboard preview">
-          <div class="preview-top"><span>EXAMREADY • STUDY DASHBOARD</span><span class="dots"><i></i><i></i><i></i></span></div>
-          <h3>Your next goal is closer.</h3>
-          <p>Keep your plans visible and your next step clear.</p>
-          <div class="count"><strong>12 days</strong><span>Illustrative exam countdown</span></div>
-          <div class="mini-row">
-            <div class="mini"><b>Pomodoro</b><small>Focus in intervals</small></div>
-            <div class="mini"><b>Progress</b><small>Track each chapter</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="timer"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / FOCUS</div><h2>Pomodoro timer</h2><p class="sub">Choose your focus and break lengths. The timer keeps running while this page stays open.</p></div></div>
+<div class="grid"><article class="card"><h3 id="phaseTitle">Focus time</h3><p id="phaseHint">One task at a time.</p><div class="timer" id="clock" aria-live="off">25:00</div><div class="timer-status" id="timerStatus">Ready when you are.</div><div class="progress-track"><div class="progress-fill" id="timerProgress"></div></div><div class="timer-controls"><button class="primary" id="startBtn">Start</button><button id="pauseBtn">Pause</button><button id="resetBtn">Reset</button><button id="skipBtn">Next phase</button></div><div class="stat-row"><div class="stat"><strong id="roundCount">0</strong><span>Focus sessions</span></div><div class="stat"><strong id="focusTotal">0m</strong><span>Focus time today</span></div><div class="stat"><strong id="cycleCount">1/4</strong><span>Cycle</span></div></div></article>
+<article class="card"><h3>Session settings</h3><p>Adjust the timer to suit your study routine.</p><div class="fields"><div class="field"><label for="focusMins">Focus minutes</label><input id="focusMins" type="number" min="1" max="180" value="25"></div><div class="field"><label for="breakMins">Break minutes</label><input id="breakMins" type="number" min="1" max="60" value="5"></div><div class="field"><label for="longBreakMins">Long break</label><input id="longBreakMins" type="number" min="1" max="90" value="15"></div><div class="field"><label for="cycleLength">Focus sessions per cycle</label><input id="cycleLength" type="number" min="1" max="12" value="4"></div><div class="field full"><label for="focusTask">What are you working on?</label><input id="focusTask" maxlength="100" placeholder="e.g. Ray Optics — numericals"></div><div class="field full"><button id="applySettings">Apply settings</button></div></div></article></div></div></section>
 
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Everything in one place</div>
-          <h2>Tools for the whole study routine.</h2>
-          <p>From planning your week to checking whether your remaining syllabus fits the time before an exam, ExamReadyTimer keeps the essentials connected.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><div class="icon">🧠</div><h3>Exam Readiness Gap Engine</h3><p>Match upcoming exams to pending chapters, estimate the hours required and compare them with your available study capacity.</p></article>
-          <article class="card"><div class="icon">⏱️</div><h3>Study-Time Ledger</h3><p>Record completed focus sessions by subject and chapter, with a persistent local history.</p></article>
-          <article class="card"><div class="icon">🧠</div><h3>Adaptive Daily Planner</h3><p>Prioritise pending chapters using exam urgency, available study time and recent subject activity.</p></article>
-          <article class="card"><div class="icon">🔁</div><h3>Spaced Revision Scheduler</h3><p>Queue 1, 3, 7, 14 and 30-day reviews, then advance the next interval when you complete a review.</p></article>
-          <article class="card"><div class="icon">🧯</div><h3>Recovery Planner</h3><p>Spot earlier timetable blocks that are still uncompleted and decide what to reschedule.</p></article>
-          <article class="card"><div class="icon">⌛</div><h3>Exam Countdown & Reminders</h3><p>Add exam dates, see how many days remain and receive a saved reminder when your chosen reminder window begins while the planner is open.</p></article>
-          <article class="card"><div class="icon">🍅</div><h3>Pomodoro Timer</h3><p>Automatic 25-minute focus and 5-minute break cycles, with a microwave-style two-tone chime at each transition.</p></article>
-          <article class="card"><div class="icon">🗓️</div><h3>Study Timetable</h3><p>Build a weekly plan and edit or remove study tasks as your schedule changes.</p></article>
-          <article class="card"><div class="icon">📚</div><h3>Syllabus Tracker</h3><p>Organise subjects and chapters, then mark topics pending or completed.</p></article>
-          <article class="card"><div class="icon">📈</div><h3>Progress Analytics</h3><p>See overall and subject-wise completion at a glance.</p></article>
-          <article class="card"><div class="icon">🎯</div><h3>Focus Mode</h3><p>Start a dedicated focus session with a clear countdown and simple controls.</p></article>
-          <article class="card"><div class="icon">💾</div><h3>Backup & Restore</h3><p>Create a ZIP backup of your exam dates, timetable, syllabus progress, study history and revision schedule.</p></article>
-          <article class="card"><div class="icon">🌍</div><h3>Curriculum Search</h3><p>Find subjects across the included curriculum labels using the tracker filters.</p></article>
-          <article class="card"><div class="icon">🧭</div><h3>Student-first design</h3><p>Simple windows and practical tools, designed to keep your study workflow organised.</p></article>
-        </div>
-      </div>
-    </section>
+<section id="planner"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / PLAN</div><h2>Exam countdown</h2><p class="sub">Add important dates and see how many days remain.</p></div></div><div class="grid"><article class="card"><h3>Add an exam</h3><p>Keep board papers, practicals and tests together.</p><form id="examForm" class="fields"><div class="field full"><label for="examName">Exam name</label><input id="examName" required maxlength="80" placeholder="e.g. Physics board exam"></div><div class="field"><label for="examDate">Date</label><input id="examDate" type="date" required></div><div class="field"><label for="examSubject">Subject (optional)</label><input id="examSubject" maxlength="60" placeholder="Physics"></div><div class="field full"><button class="primary" type="submit">Add exam</button></div></form></article><article class="card"><h3>Upcoming exams</h3><p>Dates are sorted from soonest to latest.</p><div class="list" id="examList"><div class="empty">No exams added yet.</div></div></article></div></div></section>
 
-    <section id="privacy">
-      <div class="wrap split">
-        <div class="section-head">
-          <div class="eyebrow">Your work stays yours</div>
-          <h2>Your study data is stored locally.</h2>
-          <p>ExamReadyTimer stores your editable study files in your operating system's user data folder. Your progress is not tied to a hosted account.</p>
-          <p class="note">Back up your files before moving to another computer or reinstalling the app.</p>
-        </div>
-        <div class="panel">
-          <h2>Built for steady progress.</h2>
-          <p>Keep the tools you need without turning your study routine into another subscription.</p>
-          <ul class="checks">
-            <li>Free study features</li>
-            <li>No monthly subscription</li>
-            <li>Portable student data</li>
-            <li>Backup and restore controls</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<section id="syllabus"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / PROGRESS</div><h2>Subject & chapter tracker</h2><p class="sub">Add chapters, mark them complete and keep an eye on progress.</p></div></div><div class="grid"><article class="card"><h3>Add a chapter</h3><p>Build a list for each subject.</p><form id="chapterForm" class="fields"><div class="field"><label for="subjectName">Subject</label><input id="subjectName" required maxlength="60" placeholder="Mathematics"></div><div class="field"><label for="chapterName">Chapter / topic</label><input id="chapterName" required maxlength="100" placeholder="Integrals"></div><div class="field full"><button class="primary" type="submit">Add chapter</button></div></form><div class="stat-row"><div class="stat"><strong id="chapterTotal">0</strong><span>Total chapters</span></div><div class="stat"><strong id="chapterDone">0</strong><span>Completed</span></div><div class="stat"><strong id="chapterPercent">0%</strong><span>Progress</span></div></div><div class="progress-track"><div class="progress-fill" id="chapterProgress"></div></div></article><article class="card"><h3>Your syllabus</h3><p>Update progress as you go.</p><div class="list" id="chapterList"><div class="empty">No chapters added yet.</div></div></article></div></div></section>
 
-    <section id="download">
-      <div class="wrap">
-        <div class="download">
-          <div class="eyebrow">Get ExamReadyTimer</div>
-          <h2>Ready for your next study session?</h2>
-          <p>ExamReadyTimer v1.1.1 is available for Windows and Linux. An experimental macOS community build is available below; it is ad-hoc signed only and is not Apple-notarized, so Gatekeeper may block it.</p>
-          <div class="actions" style="justify-content:center">
-            <a class="btn" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/ExamReadyTimer-Windows.zip">Windows download</a>
-            <a class="btn secondary" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/ExamReadyTimer-macOS.zip">macOS experimental download</a>
-            <a class="btn" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/ExamReadyTimer-Linux.zip">Linux download</a>
-          </div>
-          <p class="note">Version details and release notes: <a href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/tag/v1.1.1">ExamReadyTimer v1.1.1</a>. <a href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/download/v1.1.1/SHA256SUMS.txt">Download SHA-256 checksums</a> and verify your ZIP before extracting. macOS warning: experimental, unnotarized build; Gatekeeper may block it.</p>
-          <div class="actions" style="justify-content:center">
-            <a class="btn secondary" href="https://github.com/yashinirwan2014/ExamReadyTimer/blob/main/LICENSE">Read the licence</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="sessions"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / REVIEW</div><h2>Study-session log</h2><p class="sub">Record completed work and review your recent sessions.</p></div></div><div class="grid"><article class="card"><h3>Log a session</h3><p>Add study time manually, or complete a focus timer session.</p><form id="logForm" class="fields"><div class="field"><label for="logSubject">Subject</label><input id="logSubject" required maxlength="60" placeholder="Chemistry"></div><div class="field"><label for="logMinutes">Minutes</label><input id="logMinutes" type="number" min="1" max="1440" required value="25"></div><div class="field full"><label for="logTask">Chapter / task (optional)</label><input id="logTask" maxlength="100" placeholder="Electrochemistry PYQs"></div><div class="field full"><button class="primary" type="submit">Save session</button></div></form></article><article class="card"><h3>Recent sessions</h3><p>Your latest study entries.</p><div class="list" id="sessionList"><div class="empty">No sessions recorded yet.</div></div><div class="stat-row"><div class="stat"><strong id="sessionCount">0</strong><span>Sessions</span></div><div class="stat"><strong id="sessionMinutes">0m</strong><span>Total time</span></div><div class="stat"><strong id="sessionSubjects">0</strong><span>Subjects</span></div></div><div class="timer-controls" style="justify-content:flex-start"><button id="exportData">Export data</button><button id="clearData">Clear all data</button></div></article></div></div></section>
 
-    <section id="security">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Download safely</div>
-          <h2>Verify the file before opening it.</h2>
-          <p>Every v1.1.1 release includes SHA-256 checksums for the Windows, Linux and macOS ZIP files. Compare your downloaded file's hash with the matching entry in the release's SHA256SUMS.txt file.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><div class="icon">🔐</div><h3>Check the download</h3><p>On Windows, open PowerShell in the download folder and run <code>Get-FileHash .\\ExamReadyTimer-Windows.zip -Algorithm SHA256</code>. Compare the result with the Windows entry in SHA256SUMS.txt.</p></article>
-          <article class="card"><div class="icon">🛡️</div><h3>Understand Windows warnings</h3><p>The Windows build is currently unsigned, so browser or SmartScreen reputation warnings may appear. Do not disable Microsoft Defender or bypass a warning if you are unsure.</p></article>
-          <article class="card"><div class="icon">📝</div><h3>Report a false positive</h3><p>If Microsoft Defender incorrectly flags the official download, submit the file to <a href="https://www.microsoft.com/en-us/wdsi/filesubmission">Microsoft's file submission portal</a> for review.</p></article>
-        </div>
-        <p class="note">A matching checksum verifies file integrity only. It is not a malware scan, digital signature, Microsoft certification or guarantee that a file is harmless. The macOS package remains experimental and is not Apple-notarized.</p>
-      </div>
-    </section>
-  </main>
+<section id="desktop"><div class="wrap"><div class="card"><div class="eyebrow">DESKTOP EDITION</div><h2>Prefer the desktop app?</h2><p class="sub">Get the full ExamReadyTimer desktop experience.</p><div class="hero-actions"><a class="btn primary" href="https://github.com/yashinirwan2014/ExamReadyTimer/releases/tag/v1.1.1">Download v1.1.1</a><a class="btn" href="https://github.com/yashinirwan2014/ExamReadyTimer">View source</a></div></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><span>© 2026 yashinirwan2014 · ExamReadyTimer</span><span><a href="https://github.com/yashinirwan2014/ExamReadyTimer">GitHub</a> · <a href="https://github.com/yashinirwan2014/ExamReadyTimer/releases">Releases</a></span></div></footer>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),key="examreadytimer.web.v1";
+const today=()=>new Date().toISOString().slice(0,10);
+let data={exams:[],chapters:[],sessions:[],focus:{count:0,secondsToday:0,date:today()}};
+try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&typeof saved==="object")data={...data,...saved};}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));}catch{status("Could not save in this browser. Export your data to keep a copy.");}}
+function status(message){$("timerStatus").textContent=message;}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let focusSeconds=Number($("focusMins").value)*60,remaining=focusSeconds,phase="focus",running=false,lastTick=0,interval=null;
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function renderTimer(){
+ const clock=fmt(remaining);$("clock").textContent=clock;$("heroClock").textContent=clock;
+ const total=phase==="focus"?focusSeconds:Number($("phaseDuration")?.value||Number($("breakMins").value)*60);
+ const pct=total?100*(1-remaining/total):0;$("timerProgress").style.width=pct+"%";$("heroProgress").style.width=pct+"%";
+ $("phaseTitle").textContent=phase==="focus"?"Focus time":phase==="short"?"Short break":"Long break";
+ $("phaseHint").textContent=phase==="focus"?"One task at a time.": "Take a proper pause before the next session.";
+ $("roundCount").textContent=data.focus.count;$("focusTotal").textContent=Math.floor(data.focus.secondsToday/60)+"m";
+ $("cycleCount").textContent=((data.focus.count%Number($("cycleLength").value||4))||Number($("cycleLength").value||4))+"/"+$("cycleLength").value;
+}
+function stop(){running=false;if(interval){clearInterval(interval);interval=null;}}
+function start(){if(running)return;running=true;lastTick=Date.now();status("Timer running"+($("focusTask").value.trim()?" · "+$("focusTask").value.trim():""));interval=setInterval(tick,250);}
+function tick(){if(!running)return;const now=Date.now();const elapsed=Math.floor((now-lastTick)/1000);if(elapsed<1)return;lastTick+=elapsed*1000;remaining-=elapsed;if(remaining<=0){remaining=0;stop();if(phase==="focus"){data.focus.count++;data.focus.secondsToday+=focusSeconds;save();renderTimer();addSession($("focusTask").value.trim()||"Focus session",Math.max(1,Math.round(focusSeconds/60)),"Pomodoro");status("Focus session complete. Take a break.");beep();}else{status("Break finished. Ready for another focus session.");beep();}renderTimer();return;}renderTimer();}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=740;g.gain.value=.06;o.start();o.stop(ctx.currentTime+.22);o.onended=()=>ctx.close();}catch{}}
+function nextPhase(){stop();if(phase==="focus"){const n=Number($("cycleLength").value)||4;phase=data.focus.count%n===0?"long":"short";remaining=(phase==="long"?Number($("longBreakMins").value):Number($("breakMins").value))*60;}else{phase="focus";remaining=focusSeconds;}renderTimer();status("Ready for "+(phase==="focus"?"a focus session":"a break")+".");}
+$("startBtn").addEventListener("click",start);$("pauseBtn").addEventListener("click",()=>{stop();status("Paused.");});$("resetBtn").addEventListener("click",()=>{stop();phase="focus";remaining=focusSeconds;renderTimer();status("Timer reset.");});$("skipBtn").addEventListener("click",nextPhase);
+$("applySettings").addEventListener("click",()=>{const f=Number($("focusMins").value),b=Number($("breakMins").value),l=Number($("longBreakMins").value),c=Number($("cycleLength").value);if(![f,b,l,c].every(Number.isInteger)||f<1||f>180||b<1||b>60||l<1||l>90||c<1||c>12){status("Enter valid whole-number timer settings.");return;}stop();focusSeconds=f*60;remaining=focusSeconds;phase="focus";renderTimer();status("Settings applied.");});
+if(data.focus.date!==today()){data.focus.date=today();data.focus.secondsToday=0;save();}renderTimer();
 
-  <footer>
-    <div class="wrap foot">
-      <span>© 2026 yashinirwan2014 · ExamReadyTimer</span>
-      <span><a href="https://github.com/yashinirwan2014/ExamReadyTimer">GitHub</a> · <a href="https://github.com/yashinirwan2014/ExamReadyTimer/blob/main/LICENSE">Usage & licence</a></span>
-      <span>One chapter at a time. One step closer.</span>
-    </div>
-  </footer>
-</body>
-</html>
+function renderExams(){const list=$("examList");if(!data.exams.length){list.innerHTML='<div class="empty">No exams added yet.</div>';return;}data.exams.sort((a,b)=>a.date.localeCompare(b.date));list.innerHTML=data.exams.map((e,i)=>{const days=Math.ceil((new Date(e.date+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000);const label=days<0?Math.abs(days)+" days ago":days===0?"Today":days+" days left";return '<div class="item"><div class="item-main"><div class="item-title">'+escapeHTML(e.name)+'</div><div class="item-meta">'+escapeHTML(e.date)+(e.subject?" · "+escapeHTML(e.subject):"")+' · '+label+'</div></div><div class="item-actions"><button class="small" data-remove-exam="'+i+'">Delete</button></div></div>';}).join("");}
+$("examForm").addEventListener("submit",e=>{e.preventDefault();data.exams.push({name:$("examName").value.trim(),date:$("examDate").value,subject:$("examSubject").value.trim()});save();e.target.reset();renderExams();});$("examList").addEventListener("click",e=>{const b=e.target.closest("[data-remove-exam]");if(!b)return;data.exams.splice(Number(b.dataset.removeExam),1);save();renderExams();});$("examDate").value=today();renderExams();
 
+function renderChapters(){const done=data.chapters.filter(c=>c.done).length,total=data.chapters.length,pct=total?Math.round(done/total*100):0;$("chapterTotal").textContent=total;$("chapterDone").textContent=done;$("chapterPercent").textContent=pct+"%";$("chapterProgress").style.width=pct+"%";const list=$("chapterList");if(!total){list.innerHTML='<div class="empty">No chapters added yet.</div>';return;}list.innerHTML=data.chapters.map((c,i)=>'<div class="item"><div class="item-main"><div class="item-title">'+escapeHTML(c.subject)+' · '+escapeHTML(c.chapter)+'</div><div class="item-meta">'+(c.done?"Completed":"Pending")+'</div></div><div class="item-actions"><button class="small" data-toggle-chapter="'+i+'">'+(c.done?"Undo":"Done")+'</button><button class="small" data-remove-chapter="'+i+'">×</button></div></div>').join("");}
+$("chapterForm").addEventListener("submit",e=>{e.preventDefault();data.chapters.push({subject:$("subjectName").value.trim(),chapter:$("chapterName").value.trim(),done:false});save();e.target.reset();renderChapters();});$("chapterList").addEventListener("click",e=>{const t=e.target.closest("[data-toggle-chapter]"),r=e.target.closest("[data-remove-chapter]");if(t)data.chapters[Number(t.dataset.toggleChapter)].done=!data.chapters[Number(t.dataset.toggleChapter)].done;if(r)data.chapters.splice(Number(r.dataset.removeChapter),1);if(t||r){save();renderChapters();}});renderChapters();
+
+function addSession(subject,minutes,task){data.sessions.unshift({subject,minutes,task,date:new Date().toLocaleString()});data.sessions=data.sessions.slice(0,100);save();renderSessions();}
+function renderSessions(){const list=$("sessionList");if(!data.sessions.length){list.innerHTML='<div class="empty">No sessions recorded yet.</div>';}else{list.innerHTML=data.sessions.slice(0,8).map(s=>'<div class="item"><div class="item-main"><div class="item-title">'+escapeHTML(s.subject)+'</div><div class="item-meta">'+escapeHTML(s.task||"Study session")+' · '+escapeHTML(s.date)+'</div></div><strong>'+Number(s.minutes)+'m</strong></div>').join("");}$("sessionCount").textContent=data.sessions.length;$("sessionMinutes").textContent=data.sessions.reduce((n,s)=>n+Number(s.minutes||0),0)+"m";$("sessionSubjects").textContent=new Set(data.sessions.map(s=>s.subject)).size;}
+$("logForm").addEventListener("submit",e=>{e.preventDefault();addSession($("logSubject").value.trim(),Number($("logMinutes").value),$("logTask").value.trim());e.target.reset();$("logMinutes").value=25;});
+$("exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="examreadytimer-data.json";a.click();URL.revokeObjectURL(url);});
+$("clearData").addEventListener("click",()=>{if(!confirm("Clear all exams, chapters and study sessions saved in this browser?"))return;data={exams:[],chapters:[],sessions:[],focus:{count:0,secondsToday:0,date:today()}};save();renderExams();renderChapters();renderSessions();renderTimer();});
+renderSessions();
+})();
+</script>
+</body></html>
